@@ -11,7 +11,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "test:e2e": "node --test test/e2e/*.e2e.js",
+    "test:e2e": "node --test test/e2e/extension.e2e.js",
+    "test:firefox": "node --test test/e2e/firefox.e2e.js",
     "build": "node scripts/build.mjs",
     "build:chrome": "node scripts/build.mjs chrome",
     "build:firefox": "node scripts/build.mjs firefox"
@@ -20,6 +21,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "playwright-core": "^1.49.1"
+    "playwright-core": "^1.49.1",
+    "puppeteer-core": "^24.43.1"
   }
 }

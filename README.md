@@ -56,7 +56,7 @@ node scripts/build.mjs
 ```
 
 - **Chrome, Edge, Brave:** open `chrome://extensions`, switch on *Developer mode*, click *Load unpacked* and choose `dist/chrome`.
-- **Firefox (140 or newer):** open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on* and choose `dist/firefox/manifest.json`. A temporary add-on is gone after a restart; the signed version from addons.mozilla.org stays.
+- **Firefox (140 or newer, desktop):** open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on* and choose `dist/firefox/manifest.json`. A temporary add-on is gone after a restart; the signed version from addons.mozilla.org stays.
 
 Pages that were open before the install need a reload.
 
@@ -69,6 +69,7 @@ npm install            # only Playwright, for the browser tests
 npm test               # word list, classifier, accuracy sets, manifest
 npm run build          # dist/chrome, dist/firefox and a .zip of each
 npm run test:e2e       # loads dist/chrome in Chromium and checks every site
+npm run test:firefox   # loads dist/firefox in a real Firefox (set FIREFOX_PATH if needed)
 ```
 
 The browser tests need Playwright's Chromium (`npx playwright-core install chromium`), or set `CHROMIUM_PATH`. Add `HEADED=1` to watch them.
