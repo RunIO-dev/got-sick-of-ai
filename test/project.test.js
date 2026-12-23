@@ -68,3 +68,9 @@ test('isActive respects pause', () => {
   assert.equal(settings.isActive(s, 1000), false);
   assert.equal(settings.isActive(s, 3000), true);
 });
+
+test('theme setting: auto by default, wrong values dropped', () => {
+  assert.equal(settings.sanitize({}).theme, 'auto');
+  assert.equal(settings.sanitize({ theme: 'dark' }).theme, 'dark');
+  assert.equal(settings.sanitize({ theme: 'purple' }).theme, 'auto');
+});

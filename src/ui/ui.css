@@ -12,13 +12,28 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #15171b;
     --fg: #eceef2;
     --muted: #9aa1ad;
     --line: #2b2f36;
     --card: #1d2026;
+    color-scheme: dark;
   }
+}
+
+/* the "Colors" setting overrides the browser */
+:root[data-theme="dark"] {
+  --bg: #15171b;
+  --fg: #eceef2;
+  --muted: #9aa1ad;
+  --line: #2b2f36;
+  --card: #1d2026;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }

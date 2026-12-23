@@ -56,6 +56,8 @@
     $('showReason').checked = settings.showReason;
     document.querySelectorAll('input[name="mode"]').forEach((r) => { r.checked = r.value === settings.mode; });
     document.querySelectorAll('input[name="strictness"]').forEach((r) => { r.checked = r.value === settings.strictness; });
+    document.querySelectorAll('input[name="theme"]').forEach((r) => { r.checked = r.value === settings.theme; });
+    store.applyUiTheme(settings);
     $('strictness-note').textContent = STRICTNESS_NOTES[settings.strictness];
 
     $('categories').replaceChildren(...Object.entries(S.CATEGORIES).map(([id, c]) => {
@@ -114,6 +116,7 @@
   $('showReason').addEventListener('change', (e) => change({ showReason: e.target.checked }));
   document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener('change', () => change({ mode: r.value })));
   document.querySelectorAll('input[name="strictness"]').forEach((r) => r.addEventListener('change', () => change({ strictness: r.value })));
+  document.querySelectorAll('input[name="theme"]').forEach((r) => r.addEventListener('change', () => change({ theme: r.value })));
 
   for (const key of ['blockTerms', 'allowTerms']) {
     let t = 0;

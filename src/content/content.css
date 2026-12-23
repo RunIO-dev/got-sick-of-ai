@@ -28,6 +28,16 @@
 }
 
 .soai-bar {
+  /* light colors by default; data-soai-theme="dark" switches them (see content.js) */
+  --soai-bg: #f2f3f5;
+  --soai-border: #d5d8dd;
+  --soai-fg: #1f2328;
+  --soai-muted: #57606a;
+  --soai-btn-bg: #ffffff;
+  --soai-btn-hover: #e6e8eb;
+  --soai-accent: #d93036;
+  --soai-accent-bg: #fdecec;
+
   all: initial;
   box-sizing: border-box !important;
   display: flex !important;
@@ -38,12 +48,25 @@
   margin: 4px 0;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(127, 127, 127, 0.3);
-  background: rgba(127, 127, 127, 0.08);
-  color: inherit;
+  border: 1px solid var(--soai-border);
+  background: var(--soai-bg);
+  color: var(--soai-fg);
+  color-scheme: light;
   font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
   position: relative;
   z-index: 1;
+}
+
+.soai-bar[data-soai-theme="dark"] {
+  --soai-bg: #1e2227;
+  --soai-border: #363c44;
+  --soai-fg: #e6e8eb;
+  --soai-muted: #9ba5b0;
+  --soai-btn-bg: #2a2f36;
+  --soai-btn-hover: #353b43;
+  --soai-accent: #ff6b6f;
+  --soai-accent-bg: #3a1f22;
+  color-scheme: dark;
 }
 
 td.soai-bar {
@@ -51,17 +74,21 @@ td.soai-bar {
 }
 
 .soai-bar[data-soai-mode="highlight"] {
-  border-color: #e5484d;
-  background: rgba(229, 72, 77, 0.08);
+  border-color: var(--soai-accent);
+  background: var(--soai-accent-bg);
 }
 
 .soai-bar .soai-label {
+  all: initial;
+  font: inherit;
+  color: var(--soai-fg);
   font-weight: 600;
-  opacity: 0.85;
 }
 
 .soai-bar .soai-why {
-  opacity: 0.65;
+  all: initial;
+  font: inherit;
+  color: var(--soai-muted);
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -74,14 +101,16 @@ td.soai-bar {
   margin-inline-start: auto;
   padding: 3px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(127, 127, 127, 0.45);
-  color: inherit;
+  border: 1px solid var(--soai-border);
+  background: var(--soai-btn-bg);
+  color: var(--soai-fg);
   font: 600 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   cursor: pointer;
 }
 
 .soai-bar .soai-show:hover,
 .soai-bar .soai-show:focus-visible {
-  background: rgba(127, 127, 127, 0.18);
-  outline: 2px solid rgba(127, 127, 127, 0.5);
+  background: var(--soai-btn-hover);
+  outline: 2px solid var(--soai-muted);
+  outline-offset: 1px;
 }

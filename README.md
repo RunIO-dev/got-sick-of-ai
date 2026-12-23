@@ -18,6 +18,7 @@ It works on **X, LinkedIn, Reddit, Facebook, YouTube, Instagram, Threads, Bluesk
 - **Your own words:** "always hide" and "never hide" lists, with plain words or regular expressions.
 - **Per site:** switch the filter off for one site, or show everything on the current page.
 - **Comments and replies** too, on Reddit, YouTube, LinkedIn and Hacker News (can be switched off).
+- **Dark and light mode:** the bar takes the colors of the site, because it reads the background behind each post. It is dark on X in dark mode even when your system is light, and it follows when you switch the site's theme. You can also force light or dark; the popup and the settings page follow your browser or the same setting.
 - **Pause for one hour**, counters (today, total, per site), and settings export and import.
 - **Try it:** paste a post on the settings page to see the score and what matched.
 

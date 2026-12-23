@@ -30,6 +30,7 @@
   }
 
   function renderSettings() {
+    store.applyUiTheme(settings);
     $('enabled').checked = settings.enabled;
     document.querySelectorAll('input[name="mode"]').forEach((r) => { r.checked = r.value === settings.mode; });
     document.querySelectorAll('input[name="strictness"]').forEach((r) => { r.checked = r.value === settings.strictness; });

@@ -20,6 +20,8 @@
     },
     comments: true,
     showReason: true,
+    // auto: the bar follows the colors of the site, the popup follows the browser
+    theme: 'auto',
     blockTerms: [],
     allowTerms: [],
     pausedUntil: 0,
@@ -27,6 +29,7 @@
 
   const MODES = ['hide', 'collapse', 'blur', 'highlight'];
   const STRICTNESS = ['strict', 'balanced', 'relaxed'];
+  const THEMES = ['auto', 'light', 'dark'];
 
   /** Fills missing keys with defaults and drops values of the wrong type. */
   function sanitize(input) {
@@ -44,6 +47,7 @@
     }
     if (typeof s.comments === 'boolean') out.comments = s.comments;
     if (typeof s.showReason === 'boolean') out.showReason = s.showReason;
+    if (THEMES.includes(s.theme)) out.theme = s.theme;
     for (const key of ['blockTerms', 'allowTerms']) {
       if (Array.isArray(s[key])) {
         out[key] = s[key].filter((v) => typeof v === 'string').map((v) => v.slice(0, 300)).slice(0, 1000);
@@ -67,6 +71,13 @@
   async function update(patch) {
     const current = await load();
     return save({ ...current, ...patch });
+  }
+
+  /** Popup and settings page: "auto" follows the browser, light/dark force it. */
+  function applyUiTheme(settings) {
+    if (typeof document === 'undefined') return;
+    if (settings.theme === 'light' || settings.theme === 'dark') document.documentElement.dataset.theme = settings.theme;
+    else delete document.documentElement.dataset.theme;
   }
 
   function isActive(settings, now = Date.now()) {
@@ -105,7 +116,7 @@
     await ext.storage.local.set({ stats: { total: 0, bySite: {}, byDay: {} } });
   }
 
-  const api = { ext, DEFAULTS, MODES, STRICTNESS, sanitize, load, save, update, isActive, today, loadStats, addStats, resetStats };
+  const api = { ext, DEFAULTS, MODES, STRICTNESS, THEMES, sanitize, load, save, update, applyUiTheme, isActive, today, loadStats, addStats, resetStats };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;

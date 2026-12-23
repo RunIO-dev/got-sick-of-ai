@@ -53,6 +53,8 @@ const PAGES = {
     <div data-testid="feedItem-by-a" id="bs-ai"><p>vibe coding all weekend</p></div>
     <div data-testid="feedItem-by-b" id="bs-ok"><p>${NORMAL}</p></div>`,
   'https://example.com/': `<p id="other">${AI}</p>`,
+  'https://x.com/dark': `<style>body { background: rgb(0, 0, 0); color: #e7e9ea }</style>
+    <div data-testid="cellInnerDiv" id="xd-ai"><article data-testid="tweet"><div>${AI}</div></article></div>`,
 };
 
 /** Chrome's id for an unpacked extension: sha256 of its path, hex mapped to a-p. */
@@ -296,4 +298,52 @@ test('YouTube: a nested item gets one bar that stays', async () => {
   assert.equal(await page.locator('.soai-bar').count(), 2);
   assert.equal(await bar.evaluate((b) => b.isConnected), true);
   await page.close();
+});
+
+const barColors = (page, sel) => page.locator(`${sel} .soai-bar`).evaluate((b) => ({
+  theme: b.getAttribute('data-soai-theme'),
+  bg: getComputedStyle(b).backgroundColor,
+  fg: getComputedStyle(b).color,
+}));
+
+test('colors: the bar is light on a light site and dark on a dark site', async () => {
+  const light = await open('https://x.com/home');
+  await light.waitForSelector('#x-ai .soai-bar');
+  const l = await barColors(light, '#x-ai');
+  assert.equal(l.theme, 'light');
+  assert.equal(l.bg, 'rgb(242, 243, 245)');
+  await light.close();
+
+  const dark = await open('https://x.com/dark');
+  await dark.waitForSelector('#xd-ai .soai-bar');
+  const d = await barColors(dark, '#xd-ai');
+  assert.equal(d.theme, 'dark');
+  assert.equal(d.bg, 'rgb(30, 34, 39)');
+  assert.equal(d.fg, 'rgb(230, 232, 235)');
+  await dark.close();
+});
+
+test('colors: the bar follows when the site switches to dark mode', async () => {
+  const page = await open('https://x.com/home');
+  await page.waitForSelector('#x-ai .soai-bar[data-soai-theme="light"]');
+  await page.evaluate(() => { document.body.style.background = 'rgb(21, 32, 43)'; });
+  await page.waitForSelector('#x-ai .soai-bar[data-soai-theme="dark"]');
+  await page.close();
+});
+
+test('colors: the setting forces light or dark', async () => {
+  await setSettings({ theme: 'light' });
+  const page = await open('https://x.com/dark');
+  await page.waitForSelector('#xd-ai .soai-bar[data-soai-theme="light"]');
+  await setSettings({ theme: 'dark' });
+  await page.waitForSelector('#xd-ai .soai-bar[data-soai-theme="dark"]');
+  await page.close();
+
+  const options = await context.newPage();
+  await options.goto(`chrome-extension://${id}/ui/options.html`);
+  await options.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  assert.equal(await options.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(21, 23, 27)');
+  await options.click('input[name="theme"][value="auto"]', { force: true });
+  await options.waitForFunction(() => !document.documentElement.dataset.theme);
+  await options.close();
 });

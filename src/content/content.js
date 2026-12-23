@@ -46,12 +46,53 @@
     return result.matches.slice(0, 3).map((m) => m.label).join(', ');
   }
 
+  /** "rgb(1, 2, 3)" or "rgba(1, 2, 3, 0.5)" → [r, g, b, a], anything else → null */
+  function parseColor(value) {
+    const m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/.exec(value || '');
+    if (!m) return null;
+    let a = m[4] === undefined ? 1 : parseFloat(m[4]);
+    if (m[4] && m[4].endsWith('%')) a /= 100;
+    return [Number(m[1]), Number(m[2]), Number(m[3]), a];
+  }
+
+  /**
+   * Is the page dark behind this element? The first ancestor with a solid
+   * background decides; the site's own theme matters, not the system's.
+   * @returns {'dark'|'light'}
+   */
+  function backgroundTheme(el) {
+    for (let cur = el; cur && cur.nodeType === 1; cur = cur.parentElement || (cur.getRootNode && cur.getRootNode().host) || null) {
+      const c = parseColor(getComputedStyle(cur).backgroundColor);
+      if (c && c[3] >= 0.5) {
+        const luminance = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+        return luminance < 0.5 ? 'dark' : 'light';
+      }
+    }
+    const scheme = getComputedStyle(document.documentElement).colorScheme || '';
+    if (/dark/.test(scheme) && !/light/.test(scheme)) return 'dark';
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function themeFor(target) {
+    if (settings.theme === 'light' || settings.theme === 'dark') return settings.theme;
+    return backgroundTheme(target.parentElement || target);
+  }
+
+  /** The site switched between dark and light: recolor every bar. */
+  function recolorBars() {
+    for (const t of hiddenTargets) {
+      const st = state.get(t);
+      if (st && st.bar) st.bar.setAttribute('data-soai-theme', themeFor(t));
+    }
+  }
+
   function makeBar(target, item, result) {
     const tag = item.barTag || 'div';
     const bar = document.createElement(tag);
     bar.className = BAR_CLASS;
     if (tag === 'td') bar.colSpan = 99;
     bar.setAttribute('data-soai-mode', settings.mode);
+    bar.setAttribute('data-soai-theme', themeFor(target));
 
     const label = document.createElement('span');
     label.className = 'soai-label';
@@ -198,6 +239,7 @@
       if (ext.runtime && ext.runtime.id) return true;
     } catch (e) { /* context gone */ }
     observer.disconnect();
+    themeObserver.disconnect();
     return false;
   }
 
@@ -237,6 +279,14 @@
     unhideAll();
     if (siteEnabled()) scheduleScan(0);
   }
+
+  let recolorTimer = 0;
+  function scheduleRecolor() {
+    clearTimeout(recolorTimer);
+    // after the site's own CSS transition
+    recolorTimer = setTimeout(recolorBars, 300);
+  }
+  const themeObserver = new MutationObserver(scheduleRecolor);
 
   const observer = new MutationObserver((mutations) => {
     if (!siteEnabled()) return;
@@ -278,5 +328,10 @@
     applySettings(loaded);
     // childList only: like counts and "3m ago" change text in place and do not matter
     observer.observe(document.documentElement, { childList: true, subtree: true });
+    // Sites switch dark mode with a class or style on <html> or <body>.
+    const themeWatch = { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-color-mode', 'dark', 'theme'] };
+    themeObserver.observe(document.documentElement, themeWatch);
+    if (document.body) themeObserver.observe(document.body, themeWatch);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', scheduleRecolor);
   }).catch(() => { /* no storage: leave the page as it is */ });
 })();
