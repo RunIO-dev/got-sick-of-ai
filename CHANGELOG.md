@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Firefox manifest: Android minimum version 142 again, which fixes the AMO warning about `data_collection_permissions`. The add-on is still offered for desktop only (a checkbox on AMO).
+- Firefox: desktop only. `gecko_android` makes AMO list the add-on for Android without a way to untick it, so it stays out until Android is tested. AMO shows a harmless warning about `data_collection_permissions` on Android 140.
 
 ## 0.1.1
 
