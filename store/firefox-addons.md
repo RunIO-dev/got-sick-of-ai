@@ -44,5 +44,7 @@ To try it: open news.ycombinator.com or reddit.com; posts about AI collapse to a
 
 ## 6. After the submission
 
-- Images are added on the listing page afterwards ("Edit Product Page" → Images): the icon comes from the package; screenshots from `store/images/` (1280×800 works).
+- AMO does **not** take the icon from the package. Upload both by hand: "Manage Listing" → "Edit Product Page" → Images → Edit.
+  - Icon: "Custom icon", `src/icons/icon-128.png`.
+  - Screenshots: `store/images/screenshot-1…4` (1280×800), with a short caption each.
 - Mozilla usually signs and lists an add-on quickly after the automatic check; a human review can follow later.
