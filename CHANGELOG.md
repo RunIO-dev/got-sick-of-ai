@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Firefox manifest: Android minimum version 142 again, which fixes the AMO warning about `data_collection_permissions`. The add-on is still offered for desktop only (a checkbox on AMO).
+
 ## 0.1.1
 
 - Shorter store summary without product or site names (the Chrome Web Store flags lists of names as keyword spam).

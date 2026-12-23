@@ -10,7 +10,7 @@ Start at https://addons.mozilla.org/developers/ → "Submit a New Add-on".
 ## 2. Upload
 
 - Upload the zip. The automatic check should show no errors and no warnings (`npx web-ext lint` passes with 0/0/0).
-- Platform: **Firefox** (desktop). Android is not offered in the manifest yet: it is not tested there.
+- Platform: tick **Firefox** only. Leave **Firefox for Android** unticked until it is tested there. (The manifest sets `gecko_android` only for the minimum version.)
 
 ## 3. Source code
 

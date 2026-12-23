@@ -27,6 +27,9 @@ const variants = {
         strict_min_version: '140.0',
         data_collection_permissions: { required: ['none'] },
       },
+      // Android needs 142 for data_collection_permissions (AMO warns otherwise).
+      // This does not list the add-on for Android: that is a checkbox on AMO.
+      gecko_android: { strict_min_version: '142.0' },
     },
   }),
 };
