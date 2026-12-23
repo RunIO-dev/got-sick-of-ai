@@ -58,7 +58,7 @@ Stores the user's settings (how posts are hidden, strictness, own words, theme) 
 The extension must read the text of posts on these social media sites to decide whether a post is about AI, and hide it on the page. It runs only on these sites, reads the text locally and sends nothing anywhere.
 ```
 
-**Are you using remote code?** No.
+(The dashboard no longer asks about remote code for Manifest V3 extensions; this extension loads none.)
 
 **Data usage:** tick nothing. The extension reads post text on the page but does not collect it: nothing leaves the browser. Then tick the three certifications (no selling, no unrelated use, no creditworthiness use).
 
