@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Shorter store summary without product or site names (the Chrome Web Store flags lists of names as keyword spam).
+- Popup: the site controls are hidden on pages that are not supported sites.
+- The bar shows "AI" once when both spellings match.
+
 ## 0.1.0 (unreleased)
 
 First version.

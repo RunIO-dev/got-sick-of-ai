@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Got Sick of AI",
   "short_name": "Sick of AI",
-  "version": "0.1.0",
-  "description": "Hides posts about AI (ChatGPT, Claude, Gemini, LLMs, AI hype) on X, LinkedIn, Reddit, YouTube and more. Open source.",
+  "version": "0.1.1",
+  "description": "Hides posts about AI on social media. Collapse, blur or remove them, with the reason shown. Private and open source.",
   "homepage_url": "https://github.com/RunIO-dev/got-sick-of-ai",
   "author": "RunIO",
   "icons": {

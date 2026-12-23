@@ -1,6 +1,6 @@
 {
   "name": "got-sick-of-ai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Browser extension for Chrome and Firefox that hides posts about AI on social media.",
   "license": "MIT",

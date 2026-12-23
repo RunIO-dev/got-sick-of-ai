@@ -1,34 +1,33 @@
 # Chrome Web Store: what to enter
 
-Package: `dist/got-sick-of-ai-chrome-0.1.0.zip` (run `node scripts/build.mjs` first).
+Package: `dist/got-sick-of-ai-chrome-0.1.1.zip` (run `node scripts/build.mjs` first).
 
 ## Store listing tab
 
-**Description** (paste as is):
+**Description** (paste as is). It names no sites or products on purpose: a list of names was rejected as "keyword spam" (violation "Yellow Argon", 23 Dec 2026).
 
 ```
-Tired of "I asked ChatGPT…", "this changes everything 🧵" and "you are falling behind"? Got Sick of AI hides posts about AI on social media, so your feed is about people again.
+Tired of your feed being full of AI hype? Got Sick of AI hides posts about artificial intelligence on social media, so your feed is about people again.
 
-WHERE
-X (Twitter), LinkedIn, Reddit, Facebook, YouTube, Instagram, Threads, Bluesky and Hacker News. Comments and replies too.
-
-HOW
+HOW IT WORKS
 • Collapse a post to a thin bar, blur it, remove it, or only mark it to check the filter.
 • Every bar says why the post was hidden. One click on "Show" brings it back.
 • Three levels: Relaxed, Balanced (recommended) or Strict.
-• Switch word groups on or off: AI products and companies, AI model names, general AI words, hype and engagement bait, AI images.
-• Understands context: "Claude Monet", a Gemini horoscope or a mouse cursor stay; "asked Claude to…" or "Gemini 2.5 Pro" go.
-• Also German, French, Spanish, Portuguese, Turkish and Arabic.
-• Your own "always hide" and "never hide" words, also as regular expressions.
+• Switch word groups on or off: AI tools and companies, model names, general AI terms, hype and engagement bait, AI images.
+• Understands context, so a painter or a star sign with the same name as an AI tool stays visible.
+• Works in several languages.
+• Add your own "always hide" and "never hide" words, also as regular expressions.
+• Hides comments and replies too.
 • Matches the dark or light theme of each site.
-• Switch it off per site, pause for an hour, see how many posts were hidden.
+• Switch it off per site, pause for an hour, and see how many posts were hidden.
+
+Works on the major social networks, video and news sites. The full list is on the project page.
 
 PRIVATE
 Everything happens in your browser. No account, no server, no tracking, no ads. The only permission is to store your settings.
 
 OPEN SOURCE
-Free and MIT licensed, by RunIO: https://github.com/RunIO-dev/got-sick-of-ai
-Found a post it missed, or one it should not have hidden? Report it on GitHub.
+Free and MIT licensed, by RunIO. Found a post it missed, or one it should not have hidden? Report it on the project page.
 ```
 
 **Category:** choose one that fits from the list the dashboard offers (for example "Social & Communication", or "Functionality & UI" under "Make Chrome Yours"). **Language:** English.
@@ -70,5 +69,5 @@ Free, Public, all regions.
 
 ## Notes for the review
 
-- Keep the description as it is. A long list of brand names in the description can be flagged as "keyword spam"; the names inside the extension are fine.
+- Do not list sites, products or brands in the description or the summary: the automated check rejects that as "keyword spam". Screenshots and the extension itself may show them.
 - The first review can take a few days. Turn on the email notification "Item review completed".
