@@ -1,0 +1,10 @@
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+a { color: var(--accent); }
+code { font-size: 12px; background: var(--line); padding: 0 4px; border-radius: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 16px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two label { display: block; margin-bottom: 4px; }
+.errors { color: var(--accent); min-height: 1em; margin-top: 4px; }
+.cat { align-items: flex-start; }
+.cat p { margin-top: 2px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }

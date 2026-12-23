@@ -1,0 +1,4 @@
+body { width: 340px; }
+main { padding: 14px; }
+#recent { margin: 0; padding-inline-start: 18px; max-height: 110px; overflow: auto; }
+#recent li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

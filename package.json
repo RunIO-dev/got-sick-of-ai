@@ -1,0 +1,25 @@
+{
+  "name": "got-sick-of-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension for Chrome and Firefox that hides posts about AI on social media.",
+  "license": "MIT",
+  "author": "RunIO (https://runio.dev)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RunIO-dev/got-sick-of-ai.git"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node --test test/e2e/*.e2e.js",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

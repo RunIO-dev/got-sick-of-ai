@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Got Sick of AI</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="stack">
+    <header class="row">
+      <div class="row" style="justify-content:flex-start;gap:8px">
+        <img src="../icons/icon-32.png" width="22" height="22" alt="">
+        <h1>Got Sick of AI</h1>
+      </div>
+      <label class="switch" title="Filter on or off everywhere">
+        <input type="checkbox" id="enabled" aria-label="Filter on or off everywhere">
+        <span></span>
+      </label>
+    </header>
+
+    <p id="paused" class="small muted" hidden></p>
+
+    <section class="card stack" id="site-card">
+      <div class="row">
+        <div>
+          <h2 id="site-name" style="margin:0">This page</h2>
+          <p class="small muted" id="site-note">Open X, LinkedIn, Reddit, Facebook, YouTube, Instagram, Threads, Bluesky or Hacker News.</p>
+        </div>
+        <label class="switch" id="site-switch" hidden title="Filter on this site">
+          <input type="checkbox" id="site-enabled" aria-label="Filter on this site">
+          <span></span>
+        </label>
+      </div>
+      <div class="row" id="page-row" hidden>
+        <p><span class="big" id="page-count">0</span> <span class="muted">hidden on this page</span></p>
+        <button type="button" id="reveal">Show all here</button>
+      </div>
+      <ul id="recent" class="small muted" hidden></ul>
+    </section>
+
+    <section class="stack">
+      <div>
+        <p class="small muted">What happens to an AI post</p>
+        <div class="seg" role="radiogroup" aria-label="Mode">
+          <label><input type="radio" name="mode" value="collapse"><span>Collapse</span></label>
+          <label><input type="radio" name="mode" value="blur"><span>Blur</span></label>
+          <label><input type="radio" name="mode" value="hide"><span>Remove</span></label>
+          <label><input type="radio" name="mode" value="highlight"><span>Only mark</span></label>
+        </div>
+      </div>
+      <div>
+        <p class="small muted">How strict</p>
+        <div class="seg" role="radiogroup" aria-label="Strictness">
+          <label><input type="radio" name="strictness" value="relaxed"><span>Relaxed</span></label>
+          <label><input type="radio" name="strictness" value="balanced"><span>Balanced</span></label>
+          <label><input type="radio" name="strictness" value="strict"><span>Strict</span></label>
+        </div>
+        <p class="small muted" id="strictness-note"></p>
+      </div>
+    </section>
+
+    <section class="card row">
+      <p><span class="big" id="today">0</span> <span class="muted">today</span></p>
+      <p><span class="big" id="total">0</span> <span class="muted">in total</span></p>
+    </section>
+
+    <footer class="row">
+      <button type="button" id="pause">Pause 1 hour</button>
+      <button type="button" id="options">All settings</button>
+    </footer>
+  </main>
+  <script src="../shared/terms.js"></script>
+  <script src="../shared/classifier.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

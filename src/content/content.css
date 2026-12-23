@@ -1,0 +1,87 @@
+/* hide: gone completely */
+[data-soai="hide"] {
+  display: none !important;
+}
+
+/* collapse: only the bar stays */
+[data-soai="collapse"][data-soai-place="inner"] > :not(.soai-bar),
+[data-soai="collapse"][data-soai-place="sibling"],
+[data-soai="collapse"][data-soai-place="extra"] {
+  display: none !important;
+}
+
+/* blur: still there, but unreadable until "Show" */
+[data-soai="blur"][data-soai-place="inner"] > :not(.soai-bar),
+[data-soai="blur"][data-soai-place="sibling"],
+[data-soai="blur"][data-soai-place="extra"] {
+  filter: blur(12px) grayscale(0.6) !important;
+  opacity: 0.6 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* highlight: nothing hidden, only marked, to check what the filter would do */
+[data-soai="highlight"][data-soai-place="inner"],
+[data-soai="highlight"][data-soai-place="sibling"] {
+  outline: 2px dashed #e5484d !important;
+  outline-offset: -2px !important;
+}
+
+.soai-bar {
+  all: initial;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  width: 100%;
+  margin: 4px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  background: rgba(127, 127, 127, 0.08);
+  color: inherit;
+  font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+td.soai-bar {
+  display: table-cell !important;
+}
+
+.soai-bar[data-soai-mode="highlight"] {
+  border-color: #e5484d;
+  background: rgba(229, 72, 77, 0.08);
+}
+
+.soai-bar .soai-label {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.soai-bar .soai-why {
+  opacity: 0.65;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.soai-bar .soai-show {
+  all: initial;
+  margin-inline-start: auto;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  color: inherit;
+  font: 600 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+}
+
+.soai-bar .soai-show:hover,
+.soai-bar .soai-show:focus-visible {
+  background: rgba(127, 127, 127, 0.18);
+  outline: 2px solid rgba(127, 127, 127, 0.5);
+}

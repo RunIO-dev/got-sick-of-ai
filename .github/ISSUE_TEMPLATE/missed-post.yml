@@ -1,0 +1,36 @@
+name: Missed or wrongly hidden post
+description: A post about AI was not hidden, or a normal post was hidden.
+labels: [accuracy]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - An AI post was NOT hidden
+        - A normal post WAS hidden
+    validations:
+      required: true
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [X, LinkedIn, Reddit, Facebook, YouTube, Instagram, Threads, Bluesky, Hacker News]
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Text of the post
+      description: Copy only the text. Remove names and anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What the bar said
+      description: If it was hidden, the words in brackets on the bar ("Hidden: post about AI (…)"). Settings → "Try it" shows the same.
+  - type: input
+    id: strictness
+    attributes:
+      label: Strictness (Relaxed, Balanced, Strict)

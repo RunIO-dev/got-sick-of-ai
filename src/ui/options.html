@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Got Sick of AI: settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="stack">
+    <header class="row">
+      <div class="row" style="justify-content:flex-start;gap:10px">
+        <img src="../icons/icon-48.png" width="36" height="36" alt="">
+        <div>
+          <h1>Got Sick of AI</h1>
+          <p class="small muted">Hides posts about AI on social media. Open source by <a href="https://runio.dev" target="_blank" rel="noopener">RunIO</a>.</p>
+        </div>
+      </div>
+      <span id="saved" class="small muted" aria-live="polite"></span>
+    </header>
+
+    <section class="card stack">
+      <h2>General</h2>
+      <label class="row"><span>Filter on</span><span class="switch"><input type="checkbox" id="enabled"><span></span></span></label>
+      <div>
+        <p class="small muted">What happens to an AI post</p>
+        <div class="seg" role="radiogroup" aria-label="Mode">
+          <label><input type="radio" name="mode" value="collapse"><span>Collapse to a bar</span></label>
+          <label><input type="radio" name="mode" value="blur"><span>Blur</span></label>
+          <label><input type="radio" name="mode" value="hide"><span>Remove completely</span></label>
+          <label><input type="radio" name="mode" value="highlight"><span>Only mark (test)</span></label>
+        </div>
+      </div>
+      <div>
+        <p class="small muted">How strict</p>
+        <div class="seg" role="radiogroup" aria-label="Strictness">
+          <label><input type="radio" name="strictness" value="relaxed"><span>Relaxed</span></label>
+          <label><input type="radio" name="strictness" value="balanced"><span>Balanced</span></label>
+          <label><input type="radio" name="strictness" value="strict"><span>Strict</span></label>
+        </div>
+        <p class="small muted" id="strictness-note"></p>
+      </div>
+      <label class="row"><span>Also hide comments and replies</span><span class="switch"><input type="checkbox" id="comments"><span></span></span></label>
+      <label class="row"><span>Show why a post was hidden</span><span class="switch"><input type="checkbox" id="showReason"><span></span></span></label>
+    </section>
+
+    <section class="card stack">
+      <h2>What counts as AI</h2>
+      <div id="categories" class="stack"></div>
+    </section>
+
+    <section class="card stack">
+      <h2>Sites</h2>
+      <div id="sites" class="grid"></div>
+    </section>
+
+    <section class="card stack">
+      <h2>My words</h2>
+      <p class="small muted">One word or phrase per line, whole words, upper or lower case does not matter. Write <code>/pattern/i</code> for a regular expression. Lines starting with <code>#</code> are notes.</p>
+      <div class="two">
+        <div>
+          <label for="blockTerms"><strong>Always hide</strong> posts with</label>
+          <textarea id="blockTerms" rows="7" placeholder="automation agency&#10;/\bn8n\b/i"></textarea>
+          <p class="small errors" id="blockTerms-errors"></p>
+        </div>
+        <div>
+          <label for="allowTerms"><strong>Never hide</strong> posts with</label>
+          <textarea id="allowTerms" rows="7" placeholder="Claude Monet&#10;Gemini horoscope&#10;Air India"></textarea>
+          <p class="small errors" id="allowTerms-errors"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h2>Try it</h2>
+      <p class="small muted">Paste a post. You see what matched and whether it would be hidden with your settings.</p>
+      <textarea id="try" rows="4" placeholder="I asked ChatGPT to write my wedding speech and it changed everything 🧵"></textarea>
+      <div id="try-result" class="small"></div>
+    </section>
+
+    <section class="card stack">
+      <h2>Your data</h2>
+      <p class="small muted">Everything stays in this browser. The extension sends nothing anywhere and has no server.</p>
+      <div id="stats" class="small"></div>
+      <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
+        <button type="button" id="export">Export settings</button>
+        <label class="button">Import settings<input type="file" id="import" accept="application/json" hidden></label>
+        <button type="button" id="reset-stats">Reset counters</button>
+        <button type="button" id="reset" class="danger">Reset all settings</button>
+      </div>
+    </section>
+
+    <footer class="small muted">
+      <a href="https://github.com/RunIO-dev/got-sick-of-ai" target="_blank" rel="noopener">Source code</a> ·
+      <a href="https://github.com/RunIO-dev/got-sick-of-ai/issues/new?template=missed-post.yml" target="_blank" rel="noopener">Report a missed or wrong post</a> ·
+      MIT license
+    </footer>
+  </main>
+  <script src="../shared/terms.js"></script>
+  <script src="../shared/classifier.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="../content/sites.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

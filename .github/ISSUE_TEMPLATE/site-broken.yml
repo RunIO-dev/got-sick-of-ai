@@ -1,0 +1,15 @@
+name: A site stopped working
+description: Nothing is hidden any more on one site (the site probably changed its HTML).
+labels: [site]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page address (without private parts)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you see
+      description: Does the popup say "0 hidden on this page" while AI posts are visible? Browser and version?
