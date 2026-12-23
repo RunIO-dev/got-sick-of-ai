@@ -38,6 +38,9 @@
 
 * { box-sizing: border-box; }
 
+/* classes such as .row set display, which would otherwise beat the hidden attribute */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);

@@ -347,3 +347,12 @@ test('colors: the setting forces light or dark', async () => {
   await options.waitForFunction(() => !document.documentElement.dataset.theme);
   await options.close();
 });
+
+test('the popup hides the site controls on a page that is not a supported site', async () => {
+  const page = await context.newPage();
+  await page.goto(`chrome-extension://${id}/ui/popup.html`);
+  await page.waitForSelector('input[name="mode"][value="collapse"]:checked');
+  assert.equal(await page.locator('#site-switch').isVisible(), false);
+  assert.equal(await page.locator('#page-row').isVisible(), false);
+  await page.close();
+});

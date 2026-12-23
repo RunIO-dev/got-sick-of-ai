@@ -34,7 +34,7 @@
     },
     general: {
       label: 'General AI words',
-      description: 'AI, LLM, machine learning, AGI, vibe coding, prompt engineering, also in German, French, Spanish and Arabic.',
+      description: 'AI, LLM, machine learning, AGI, vibe coding, prompt engineering, also in German, French, Spanish, Portuguese, Turkish and Arabic.',
     },
     hype: {
       label: 'Hype and engagement bait',
@@ -116,10 +116,10 @@
     { id: 'm-benchmark', label: 'AI benchmark', cat: 'models', w: MEDIUM, src: 'swe-bench|mmlu|humaneval|arc-agi|lmarena|chatbot\\s+arena|humanity(?:\'|’)s\\s+last\\s+exam' },
 
     // ---- general -----------------------------------------------------------
-    { id: 'ai', label: 'AI', cat: 'general', w: STRONG, cs: true, src: '(?<!(?:flight|Flight|FLIGHT)\\s)AIs?(?!\\s?\\d{3,4}(?![\\p{L}\\p{N}]))|A\\.I\\.|(?:Gen|gen)AI' },
+    { id: 'ai', label: 'AI', group: 'ai', cat: 'general', w: STRONG, cs: true, src: '(?<!(?:flight|Flight|FLIGHT)\\s)AIs?(?!\\s?\\d{3,4}(?![\\p{L}\\p{N}]))|A\\.I\\.|(?:Gen|gen)AI' },
     // flight codes such as "AI 101" (Air India) are left alone,
     // lowercase "ai" is a word in Italian and Portuguese, so only with English around it
-    { id: 'ai-lower', label: 'ai', cat: 'general', w: STRONG, src: '(?:the|an|no|new|more|gen|generative|open|using|use|with|of)\\s+ai(?=\\s|$|[.,!?:;)])|ai\\s+(?:is|will|can|bros?|tools?|posts?|agents?|models?|art|slop|generated|hype|bubble|companies|startups?|features?|chat|assistants?|apps?)' },
+    { id: 'ai-lower', label: 'AI', group: 'ai', cat: 'general', w: STRONG, src: '(?:the|an|no|new|more|gen|generative|open|using|use|with|of)\\s+ai(?=\\s|$|[.,!?:;)])|ai\\s+(?:is|will|can|bros?|tools?|posts?|agents?|models?|art|slop|generated|hype|bubble|companies|startups?|features?|chat|assistants?|apps?)' },
     { id: 'ai-hashtag-cs', label: '#AI…', cat: 'general', w: STRONG, cs: true, bound: false, src: '#(?:AI|GenAI|KI|IA)(?:\\p{Lu}\\p{L}*)?(?![\\p{L}\\p{N}_])' },
     // "asked Claude to …", "Copilot reviewed my …": the name is used as an AI tool
     { id: 'ai-usage', label: 'used as an AI tool', cat: 'general', w: STRONG, src: '(?:asked|ask|asking|told|let|prompted|using|used|demandé\\s+à|pregunté\\s+a|gefragt)\\s+(?:an?\\s+|the\\s+|une?\\s+|einer?\\s+)?(?:chatbot|ai|ki|ia|llm)(?![\\p{L}\\p{N}_])|(?:the\\s+)?chatbot\\s+(?:just\\s+|then\\s+|also\\s+)?(?:wrote|generated|made|created|told|said|answered|hallucinated|suggested|refused)' },
