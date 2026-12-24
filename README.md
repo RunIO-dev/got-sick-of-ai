@@ -45,7 +45,10 @@ When the filter is wrong, the bar shows why: add a word to "never hide" or "alwa
 
 ## Install
 
-From the stores: *coming soon*.
+From the stores:
+
+- **Chrome, Edge, Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/got-sick-of-ai/pgcmochckahbidbcegioagacnonabefo)
+- **Firefox (desktop):** addons.mozilla.org, *in review*
 
 From source:
 
