@@ -234,11 +234,27 @@ test('"never hide" words from the options apply', async () => {
   await page.close();
 });
 
+// waitForFunction evals a string while it polls, which the CSP of extension pages refuses.
+// evaluate() is not affected, so extension pages are polled with it.
+async function until(page, fn, timeout = 5000) {
+  const end = Date.now() + timeout;
+  while (!(await page.evaluate(fn))) {
+    if (Date.now() > end) throw new Error(`timed out after ${timeout}ms: ${fn}`);
+    await page.waitForTimeout(100);
+  }
+}
+
+// Counts are saved 3 seconds after a post is hidden. A page left sooner loses them: the
+// read-then-write to storage does not finish while the page unloads.
 test('hidden posts are counted', async () => {
   const page = await context.newPage();
   await page.goto(`chrome-extension://${id}/ui/options.html`);
-  await page.waitForFunction(async () => (await globalThis.SOAI.settings.loadStats()).total > 0, null, { timeout: 8000 });
+  await page.evaluate(() => globalThis.SOAI.settings.resetStats());
+  const feed = await open('https://x.com/home');
+  await feed.waitForSelector('#x-ai[data-soai]');
+  await until(page, async () => (await globalThis.SOAI.settings.loadStats()).total > 0, 8000);
   await page.close();
+  await feed.close();
 });
 
 test('the options page "Try it" box explains a verdict', async () => {
@@ -341,10 +357,10 @@ test('colors: the setting forces light or dark', async () => {
 
   const options = await context.newPage();
   await options.goto(`chrome-extension://${id}/ui/options.html`);
-  await options.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  await until(options, () => document.documentElement.dataset.theme === 'dark');
   assert.equal(await options.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(21, 23, 27)');
   await options.click('input[name="theme"][value="auto"]', { force: true });
-  await options.waitForFunction(() => !document.documentElement.dataset.theme);
+  await until(options, () => !document.documentElement.dataset.theme);
   await options.close();
 });
 
