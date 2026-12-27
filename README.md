@@ -48,7 +48,7 @@ When the filter is wrong, the bar shows why: add a word to "never hide" or "alwa
 From the stores:
 
 - **Chrome, Edge, Brave:** [Chrome Web Store](https://chromewebstore.google.com/detail/got-sick-of-ai/pgcmochckahbidbcegioagacnonabefo)
-- **Firefox (desktop):** addons.mozilla.org, *in review*
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/got-sick-of-ai/)
 
 From source:
 
