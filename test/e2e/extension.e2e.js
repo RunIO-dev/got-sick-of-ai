@@ -51,7 +51,7 @@ const PAGES = {
     <div class="feed-shared-update-v2" data-urn="urn:li:activity:2" id="li-ok"><div><span>${NORMAL}</span></div></div>`,
   // The LinkedIn feed since late 2026: generated class names, server-driven UI. Structure taken from the
   // live page (tags and attributes only), class names shortened.
-  'https://www.linkedin.com/feed/sdui': `
+  'https://www.linkedin.com/feed/sdui': `<style>[data-display-contents="true"] { display: contents }</style>
     <div data-sdui-screen="com.linkedin.sdui.flagshipnav.feed.MainFeed"><main id="workspace"><section>
       <div class="g1zkf6" role="list" data-testid="mainFeed" data-component-type="LazyColumn" componentkey="container-update-list_mainFeed-lazy-container">
         <div data-lazy-mount-id="a1"><div class="g1zay3" data-display-contents="true"><div class="g1za2n">
@@ -223,6 +223,29 @@ test('LinkedIn feed with generated class names (late 2026)', async () => {
   await page.waitForSelector('#li2-ai[data-soai="collapse"]');
   assert.equal(await state(page, '#li2-ok'), null);
   assert.equal(await page.locator('.soai-bar').count(), 1, 'one bar per post, none for the image list inside it');
+  await page.close();
+});
+
+test('blur also blurs content inside display: contents wrappers (LinkedIn)', async () => {
+  await setSettings({ mode: 'blur' });
+  const page = await open('https://www.linkedin.com/feed/sdui');
+  await page.waitForSelector('#li2-ai[data-soai="blur"] .soai-bar');
+  // every visible box of the post, except the bar, must sit under a blur filter
+  const unblurred = await page.evaluate(() => {
+    const card = document.querySelector('#li2-ai');
+    const isBlurred = (el) => {
+      // a filter on a display: contents element is reported but never drawn
+      for (let n = el; n && n !== card; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.display !== 'contents' && cs.filter.includes('blur')) return true;
+      }
+      return false;
+    };
+    return [...card.querySelectorAll('span, a, button, [role="listitem"]')]
+      .filter((el) => !el.closest('.soai-bar') && !isBlurred(el)).map((el) => el.textContent.trim().slice(0, 30));
+  });
+  await setSettings({ mode: 'collapse' });
+  assert.deepEqual(unblurred, []);
   await page.close();
 });
 

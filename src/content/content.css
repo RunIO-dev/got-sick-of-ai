@@ -12,6 +12,7 @@
 
 /* blur: still there, but unreadable until "Show" */
 [data-soai="blur"][data-soai-place="inner"] > :not(.soai-bar),
+[data-soai="blur"][data-soai-place="inner"] [data-soai-blur],
 [data-soai="blur"][data-soai-place="sibling"],
 [data-soai="blur"][data-soai-place="extra"] {
   filter: blur(12px) grayscale(0.6) !important;

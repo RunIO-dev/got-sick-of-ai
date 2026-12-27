@@ -154,6 +154,8 @@
       placeBar(target, item, st.bar);
     }
 
+    st.blurred = mode === 'blur' && place === 'inner' ? markBlur(target) : [];
+
     st.hidden = true;
     hiddenTargets.add(target);
     if (mode !== 'highlight' && !st.counted) {
@@ -165,11 +167,31 @@
     }
   }
 
+  // A filter on a display: contents element draws nothing (LinkedIn wraps whole posts in them),
+  // so blur the children of such wrappers instead.
+  function markBlur(target) {
+    const marked = [];
+    const walk = (parent) => {
+      for (const child of parent.children) {
+        if (child.classList.contains(BAR_CLASS)) continue;
+        if (getComputedStyle(child).display === 'contents') walk(child);
+        else if (parent !== target) {
+          child.setAttribute('data-soai-blur', '');
+          marked.push(child);
+        }
+      }
+    };
+    walk(target);
+    return marked;
+  }
+
   function unhide(target) {
     const st = state.get(target);
     target.removeAttribute('data-soai');
     target.removeAttribute('data-soai-place');
     if (st) {
+      for (const x of st.blurred || []) x.removeAttribute('data-soai-blur');
+      st.blurred = [];
       for (const x of st.extras) {
         x.removeAttribute('data-soai');
         x.removeAttribute('data-soai-place');
