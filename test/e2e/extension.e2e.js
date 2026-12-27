@@ -49,6 +49,31 @@ const PAGES = {
   'https://www.linkedin.com/feed/': `
     <div class="feed-shared-update-v2" data-urn="urn:li:activity:1" id="li-ai"><div><span>${AI}. This changes everything.</span></div></div>
     <div class="feed-shared-update-v2" data-urn="urn:li:activity:2" id="li-ok"><div><span>${NORMAL}</span></div></div>`,
+  // The LinkedIn feed since late 2026: generated class names, server-driven UI. Structure taken from the
+  // live page (tags and attributes only), class names shortened.
+  'https://www.linkedin.com/feed/sdui': `
+    <div data-sdui-screen="com.linkedin.sdui.flagshipnav.feed.MainFeed"><main id="workspace"><section>
+      <div class="g1zkf6" role="list" data-testid="mainFeed" data-component-type="LazyColumn" componentkey="container-update-list_mainFeed-lazy-container">
+        <div data-lazy-mount-id="a1"><div class="g1zay3" data-display-contents="true"><div class="g1za2n">
+          <div class="g1zjs2" id="expandedK1FeedType_MAIN_FEED_RELEVANCE" componentkey="expandedK1FeedType_MAIN_FEED_RELEVANCE">
+            <div class="g1zkf6" role="listitem" componentkey="update-card-focusK1FeedType_MAIN_FEED_R" id="li2-ai">
+              <div class="g1zay3" data-display-contents="true"><a>CodeWithRamesh.ai</a> <button>Folgen</button></div>
+              <div class="g1zay3" data-display-contents="true"><div componentkey="K1"><p componentkey="p1">
+                <span class="g1zkc5" tabindex="-1" data-testid="expandable-text-box">Google Gemini vs Anthropic Claude: Same Prompt, Different Results. Gemini 4 Flash and Claude Opus 5.5 go head-to-head in a creative AI challenge.</span>
+              </p></div></div>
+              <div role="list"><div role="listitem">Gemini Hydrogen</div><div role="listitem">Opus 5.5 high</div></div>
+            </div>
+          </div>
+        </div></div></div>
+        <div data-lazy-mount-id="a2"><div class="g1zay3" data-display-contents="true"><div class="g1za2n">
+          <div class="g1zjs2" id="expandedK2FeedType_MAIN_FEED_RELEVANCE">
+            <div class="g1zkf6" role="listitem" componentkey="update-card-focusK2FeedType_MAIN_FEED_R" id="li2-ok">
+              <p><span data-testid="expandable-text-box">${NORMAL}</span></p>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+    </section></main></div>`,
   'https://bsky.app/': `
     <div data-testid="feedItem-by-a" id="bs-ai"><p>vibe coding all weekend</p></div>
     <div data-testid="feedItem-by-b" id="bs-ok"><p>${NORMAL}</p></div>`,
@@ -191,6 +216,14 @@ test('YouTube, LinkedIn and Bluesky', async () => {
     assert.equal(await state(page, ok), null, url);
     await page.close();
   }
+});
+
+test('LinkedIn feed with generated class names (late 2026)', async () => {
+  const page = await open('https://www.linkedin.com/feed/sdui');
+  await page.waitForSelector('#li2-ai[data-soai="collapse"]');
+  assert.equal(await state(page, '#li2-ok'), null);
+  assert.equal(await page.locator('.soai-bar').count(), 1, 'one bar per post, none for the image list inside it');
+  await page.close();
 });
 
 test('other sites are not touched', async () => {

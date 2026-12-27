@@ -85,6 +85,16 @@
       hosts: ['www.linkedin.com', 'linkedin.com'],
       items: [
         {
+          // Feed since late 2026: generated class names; the card is a listitem with a componentkey,
+          // and the post text (also the part behind "…more") is in expandable-text-box.
+          sel: '[role="listitem"][componentkey^="update-card-focus"]',
+          kind: 'post',
+          text: (el) => {
+            const boxes = el.querySelectorAll('[data-testid="expandable-text-box"]');
+            return boxes.length ? [...boxes].map(textOf).join('\n') : textOf(el);
+          },
+        },
+        {
           sel: 'div.feed-shared-update-v2, div[data-urn^="urn:li:activity"], div[data-id^="urn:li:activity"], div[data-urn^="urn:li:aggregate"]',
           kind: 'post',
           target: (el) => outermost(el, 'div.feed-shared-update-v2, div[data-urn^="urn:li:activity"], div[data-id^="urn:li:activity"], div[data-urn^="urn:li:aggregate"]'),
