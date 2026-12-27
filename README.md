@@ -4,9 +4,25 @@
 
 A browser extension for **Chrome and Firefox** that hides posts about AI on social media: "I asked ChatGPT to…", "Claude Opus 4.5 changes everything 🧵", "you are falling behind", "comment PROMPT below".
 
-It works on **X, LinkedIn, Reddit, Facebook, YouTube, Instagram, Threads, Bluesky and Hacker News**. It runs only in your browser: no server, no account, no tracking, and the only permission it asks for is to store its settings.
+It runs only in your browser: no server, no account, no tracking, and the only permission it asks for is to store its settings.
 
-> This is an early version. Social sites change their HTML often, so a site can stop working until the extension is updated. See [When a site stops working](#when-a-site-stops-working).
+> This is an early version. Social sites change their HTML often, and they test new layouts on some users first, so a site can stop working until the extension is updated. See [When a site stops working](#when-a-site-stops-working).
+
+### Which sites are checked
+
+| Site | Checked on the real site | Only checked on a copy of its HTML |
+|---|---|---|
+| LinkedIn | feed posts | comments |
+| X | | timeline, replies |
+| Reddit | subreddit feed | search results, comments |
+| YouTube | search results | home page, comments |
+| Threads | profile | post pages |
+| Hacker News | front page | comments |
+| Facebook | | feed |
+| Instagram | | feed |
+| Bluesky | | feed |
+
+"Only checked on a copy" means it may not work on the real site. If it doesn't, please [tell us](#when-a-site-stops-working).
 
 ## What it does
 
