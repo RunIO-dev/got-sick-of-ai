@@ -119,6 +119,11 @@
           text: (el) => `${el.getAttribute('post-title') || ''}\n${el.getAttribute('subreddit-prefixed-name') || ''}\n${textOf(el)}`,
         },
         {
+          // search results: one row per post with title, community and snippet
+          sel: '[data-testid="search-post-with-content-preview"]',
+          kind: 'post',
+        },
+        {
           // old.reddit.com
           sel: 'div.thing.link',
           kind: 'post',

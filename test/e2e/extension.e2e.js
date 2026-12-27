@@ -74,6 +74,16 @@ const PAGES = {
         </div></div></div>
       </div>
     </section></main></div>`,
+  // Reddit search results (structure from the live page, shortened)
+  'https://www.reddit.com/search/?q=ai': `
+    <search-telemetry-tracker view-events="search/view/post"><div class="flex" data-testid="search-post-with-content-preview" id="rs-ai">
+      <search-telemetry-tracker><h2><a data-testid="post-title" href="/r/aivideos/comments/1/"><faceplate-screen-reader-content>I am so done with AI for a.while</faceplate-screen-reader-content></a></h2></search-telemetry-tracker>
+      <div data-testid="sdui-post-unit"><a data-testid="post-title-text">I am so done with <span data-testid="post-title-query">AI</span> for a.while</a>
+        <search-telemetry-tracker><a>Especially with all the fearmongering: AI! GMOs! Bioweapons!</a></search-telemetry-tracker></div>
+    </div></search-telemetry-tracker>
+    <search-telemetry-tracker view-events="search/view/post"><div class="flex" data-testid="search-post-with-content-preview" id="rs-ok">
+      <div data-testid="sdui-post-unit"><a data-testid="post-title-text">${NORMAL}</a></div>
+    </div></search-telemetry-tracker>`,
   'https://bsky.app/': `
     <div data-testid="feedItem-by-a" id="bs-ai"><p>vibe coding all weekend</p></div>
     <div data-testid="feedItem-by-b" id="bs-ok"><p>${NORMAL}</p></div>`,
@@ -246,6 +256,14 @@ test('blur also blurs content inside display: contents wrappers (LinkedIn)', asy
   });
   await setSettings({ mode: 'collapse' });
   assert.deepEqual(unblurred, []);
+  await page.close();
+});
+
+test('Reddit search results', async () => {
+  const page = await open('https://www.reddit.com/search/?q=ai');
+  await page.waitForSelector('#rs-ai[data-soai="collapse"]');
+  assert.equal(await state(page, '#rs-ok'), null);
+  assert.equal(await page.locator('.soai-bar').count(), 1);
   await page.close();
 });
 
