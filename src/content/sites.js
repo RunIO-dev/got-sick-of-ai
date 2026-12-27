@@ -72,6 +72,13 @@
       hosts: ['x.com', 'twitter.com', 'mobile.x.com', 'mobile.twitter.com'],
       items: [
         {
+          // Timeline since late 2026: no data-testid any more; a post is a div with role=article
+          // and a link to the post in data-href. A quoted post inside stays part of the outer one.
+          sel: 'div[role="article"][data-href*="/status/"]',
+          kind: 'post',
+          target: (el) => outermost(el, 'div[role="article"][data-href*="/status/"]'),
+        },
+        {
           sel: 'article[data-testid="tweet"]',
           kind: 'post',
           target: (el) => el.closest('[data-testid="cellInnerDiv"]') || el,

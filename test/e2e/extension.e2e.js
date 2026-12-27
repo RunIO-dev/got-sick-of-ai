@@ -26,6 +26,22 @@ const PAGES = {
   'https://x.com/home': `
     <div data-testid="cellInnerDiv" id="x-ai"><article data-testid="tweet"><div data-testid="tweetText">${AI}</div><span class="likes">12</span></article></div>
     <div data-testid="cellInnerDiv" id="x-ok"><article data-testid="tweet"><div data-testid="tweetText">${NORMAL}</div></article></div>`,
+  // The X timeline since late 2026 (XDS layout): the post is a div with role=article and a data-href,
+  // utility class names only. Structure taken from the live page, shortened.
+  'https://x.com/home/xds': `
+    <div id="x2-ai" role="article" tabindex="0" data-href="/someone/status/1" aria-labelledby="a-author a-text" class="relative isolate px-horizontal">
+      <a aria-hidden="true" class="absolute inset-0" href="/someone/status/1" tabindex="-1"></a>
+      <article class="flex flex-col gap-1" role="none"><div class="flex gap-2"><div class="flex min-w-0 flex-1 flex-col gap-3">
+        <div id="a-author"><a href="/someone"><div dir="auto">Leo</div></a><span dir="ltr">@someone</span><a href="/someone/status/1">15h</a></div>
+        <div class="text-body whitespace-pre-wrap" dir="auto" lang="en"><span id="a-text"><span>I asked Opus 5.6 to build me a AAA desert sniper game
+
+7 hours of work</span></span></div>
+        <div role="group" aria-label="324 replies, 466 reposts"><button aria-label="Reply"><span>324</span></button></div>
+      </div></div></article>
+    </div>
+    <div id="x2-ok" role="article" tabindex="0" data-href="/other/status/2" class="relative isolate px-horizontal">
+      <article class="flex flex-col gap-1" role="none"><div lang="en"><span id="b-text"><span>${NORMAL}</span></span></div></article>
+    </div>`,
   'https://www.reddit.com/': `
     <article id="r-ai"><shreddit-post post-title="${AI}"><a slot="title">${AI}</a></shreddit-post></article>
     <article id="r-ok"><shreddit-post post-title="${NORMAL}"><a slot="title">${NORMAL}</a></shreddit-post></article>
@@ -190,6 +206,14 @@ test('X: a post whose text loads later is judged again', async () => {
     document.querySelector('#x-ok [data-testid="tweetText"]').append(' ... and then I asked an AI to explain it');
   });
   await page.waitForSelector('#x-ok[data-soai="collapse"]');
+  await page.close();
+});
+
+test('X timeline with role=article posts (late 2026)', async () => {
+  const page = await open('https://x.com/home/xds');
+  await page.waitForSelector('#x2-ai[data-soai="collapse"]');
+  assert.equal(await state(page, '#x2-ok'), null);
+  assert.equal(await page.locator('.soai-bar').count(), 1);
   await page.close();
 });
 
