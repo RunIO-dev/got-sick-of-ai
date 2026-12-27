@@ -154,7 +154,13 @@
       placeBar(target, item, st.bar);
     }
 
-    st.blurred = mode === 'blur' && place === 'inner' ? markBlur(target) : [];
+    st.blurred = [];
+    if (mode === 'blur' && place === 'inner') {
+      refreshBlur(target, st);
+      // The site's CSS can turn a wrapper into display: contents after this (Facebook loads
+      // its CSS late), so look again a little later.
+      for (const ms of [500, 2000, 5000]) setTimeout(() => { if (st.hidden) refreshBlur(target, st); }, ms);
+    }
 
     st.hidden = true;
     hiddenTargets.add(target);
@@ -183,6 +189,12 @@
     };
     walk(target);
     return marked;
+  }
+
+  function refreshBlur(target, st) {
+    if (settings.mode !== 'blur') return;
+    for (const x of st.blurred) x.removeAttribute('data-soai-blur');
+    st.blurred = markBlur(target);
   }
 
   function unhide(target) {
@@ -219,6 +231,7 @@
     if (st && st.len === len && st.gen === gen) {
       // Same content: only repair a bar the site's own code threw away.
       if (st.hidden && st.bar && !st.bar.isConnected) placeBar(target, item, st.bar);
+      if (st.hidden && (item.placement || 'inner') === 'inner') refreshBlur(target, st);
       return;
     }
     if (!st) {

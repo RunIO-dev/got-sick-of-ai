@@ -42,6 +42,17 @@ const PAGES = {
     <div id="x2-ok" role="article" tabindex="0" data-href="/other/status/2" class="relative isolate px-horizontal">
       <article class="flex flex-col gap-1" role="none"><div lang="en"><span id="b-text"><span>${NORMAL}</span></span></div></article>
     </div>`,
+  // Facebook feed (structure from the live page, shortened). The post's first wrapper uses an atomic
+  // class; here its display: contents rule arrives after the post was hidden, like late-loading CSS.
+  'https://www.facebook.com/': `
+    <div role="feed">
+      <div aria-posinset="6" class="x1a2a7pz" id="fb-ai"><div class="xjp7ctv"><div class="x78zum5 xdt5ytf" data-virtualized="false">
+        <div data-ad-rendering-role="profile_name"><h4><a href="/someone"><b><span>Someone</span></b></a></h4></div>
+        <div data-ad-rendering-role="story_message"><div dir="auto"><span>افتح ChatGPT واكتب «أنشئ مجسماً مصغراً ثلاثي الأبعاد لعالمي الخاص». ضع النتيجة في التعليقات</span></div></div>
+        <div aria-label="Comment on the post, 341 comments" role="button"><span>341</span></div>
+      </div></div></div>
+      <div aria-posinset="7" class="x1a2a7pz" id="fb-ok"><div class="xjp7ctv"><div data-ad-rendering-role="story_message"><span>${NORMAL}</span></div></div></div>
+    </div>`,
   'https://www.reddit.com/': `
     <article id="r-ai"><shreddit-post post-title="${AI}"><a slot="title">${AI}</a></shreddit-post></article>
     <article id="r-ok"><shreddit-post post-title="${NORMAL}"><a slot="title">${NORMAL}</a></shreddit-post></article>
@@ -134,11 +145,11 @@ test.before(async () => {
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
   });
   context.setDefaultTimeout(6000);
-  await context.route(/^https:\/\/(x\.com|www\.reddit\.com|news\.ycombinator\.com|www\.youtube\.com|www\.linkedin\.com|bsky\.app|example\.com)\//, (route) => {
+  await context.route(/^https:\/\/(x\.com|www\.reddit\.com|news\.ycombinator\.com|www\.youtube\.com|www\.linkedin\.com|www\.facebook\.com|bsky\.app|example\.com)\//, (route) => {
     const url = route.request().url();
     const body = PAGES[url];
     if (!body) return route.fulfill({ status: 404, body: '' });
-    return route.fulfill({ status: 200, contentType: 'text/html', body: `<!DOCTYPE html><html><body>${body}</body></html>` });
+    return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: `<!DOCTYPE html><html><body>${body}</body></html>` });
   });
 });
 
@@ -257,6 +268,40 @@ test('LinkedIn feed with generated class names (late 2026)', async () => {
   await page.waitForSelector('#li2-ai[data-soai="collapse"]');
   assert.equal(await state(page, '#li2-ok'), null);
   assert.equal(await page.locator('.soai-bar').count(), 1, 'one bar per post, none for the image list inside it');
+  await page.close();
+});
+
+// Text inside a post that is not under a drawn blur filter (the bar excepted).
+function unblurredIn(page, sel) {
+  return page.evaluate((sel) => {
+    const card = document.querySelector(sel);
+    const isBlurred = (el) => {
+      // a filter on a display: contents element is reported but never drawn
+      for (let n = el; n && n !== card; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.display !== 'contents' && cs.filter.includes('blur')) return true;
+      }
+      return false;
+    };
+    return [...card.querySelectorAll('span, a, button, [role="listitem"], [role="button"]')]
+      .filter((el) => !el.closest('.soai-bar') && !isBlurred(el)).map((el) => el.textContent.trim().slice(0, 30));
+  }, sel);
+}
+
+test('Facebook: blur still works when a wrapper turns into display: contents later', async () => {
+  await setSettings({ mode: 'blur' });
+  const page = await open('https://www.facebook.com/');
+  await page.waitForSelector('#fb-ai[data-soai="blur"] .soai-bar');
+  assert.equal(await state(page, '#fb-ok'), null);
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.textContent = '.xjp7ctv { display: contents }';
+    document.head.append(style);
+  });
+  await page.waitForTimeout(1500);
+  const unblurred = await unblurredIn(page, '#fb-ai');
+  await setSettings({ mode: 'collapse' });
+  assert.deepEqual(unblurred, []);
   await page.close();
 });
 
