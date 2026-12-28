@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Got Sick of AI",
   "short_name": "Sick of AI",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hides posts about AI on social media. Collapse, blur or remove them, with the reason shown. Private and open source.",
   "homepage_url": "https://github.com/RunIO-dev/got-sick-of-ai",
   "author": "RunIO",
