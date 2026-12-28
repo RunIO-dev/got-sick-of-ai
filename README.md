@@ -18,7 +18,7 @@ It runs only in your browser: no server, no account, no tracking, and the only p
 | YouTube | search results | home page, comments |
 | Threads | profile | post pages |
 | Hacker News | front page | comments |
-| Facebook | | feed |
+| Facebook | feed, profile pages | comments |
 | Instagram | | feed |
 | Bluesky | | feed |
 
